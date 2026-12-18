@@ -1,0 +1,6 @@
+.lb-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);opacity:0;transition:opacity .25s ease;cursor:zoom-out}
+.lb-overlay.lb-open{opacity:1}
+.lb-overlay img{max-width:94vw;max-height:94vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6);transform:scale(.96);transition:transform .25s ease}
+.lb-overlay.lb-open img{transform:scale(1)}
+.lb-close{position:absolute;top:14px;right:20px;color:#fff;font:34px/1 Arial,sans-serif;background:none;border:0;cursor:pointer}
+body.lb-lock{overflow:hidden}
