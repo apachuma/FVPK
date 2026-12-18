@@ -1,0 +1,338 @@
+@charset "utf-8";
+.container-header {
+    background-color: #161616;    
+    background-image: url(../../../../../images/cubes.png);
+}
+#navbar1 a {
+  text-transform: uppercase;
+  font-size: 16px;
+}
+/* Esto borrara la linea debajo del menu */
+.container-header .metismenu > li > a::after, .container-header .metismenu > li > button::before {
+  height: 0;
+}
+/*Esto cambia el menú activo*/
+.metismenu .active {
+  background: #00809b;
+  border-radius: 20px 0 20px 8px;
+  color: white !important;
+}
+.container-header .mod-menu > li > a, .container-header .mod-menu > li > span {
+  color: #9c9c9c;
+}
+.container-header .mod-menu > li > a:hover {
+  color: #fff;
+}
+.metismenu .active a {
+	color: white !important;
+}
+.metismenu.mod-menu .metismenu-item > a:focus, .metismenu.mod-menu .metismenu-item > button:focus {
+  outline: none;
+}
+/* Este estilo configura los elementos dentro del header */
+.grid-child.container-nav {
+    display: grid;
+    grid-template-columns: 200px 80%;
+    column-gap: 10px;
+  }
+  .navbar.navbar-expand-lg.navbar-light {
+    justify-self: center;
+  }
+
+h1 {
+    font-weight: 900;
+    text-align: center;
+    margin: 1em;
+    color: #f4912b; 
+}
+#contacto h2 {
+  text-align: center;
+  color: #75a8b9;
+  margin-bottom: 2em;
+}
+#acercaDe {
+    display: grid;
+    grid-template-columns: 250px 600px;
+    justify-content: space-evenly;
+    align-items: start;
+    column-gap: 10px;
+}
+#textoAcercaDe p {
+    font-style: italic;
+    line-height: 1.7;
+  }
+/* Estilo para el formulario de contacto y los datos de contacto */
+.datosYformulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3em;
+}
+.formulario h3 {
+  color: #00809b;
+  text-align: center;
+}
+.datosContacto {
+  background-color: #f4f4f4;
+  padding: 2em;
+  border-radius: 20px 0 20px 8px;
+}
+address {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 30px;
+}
+.datosContacto h4 {
+  color: #00809b;
+}
+.datosContacto p {
+  font-style: italic;
+}
+.email-texto a {
+  color: #D57D34;
+  text-decoration: none;
+}
+.bigger-pound {
+  font-size: 21px;
+}
+.datosContacto hr {
+  border-top: 1px solid #373737;
+  border-bottom: 1px solid #fff;
+  max-width: 76%; 
+  margin-right: auto;
+  margin-left: auto;
+}
+/* Estilo del formulario */
+#cf_1 {
+  margin: 0 auto;
+}
+.cf-text-left, .cf-btn.cf-btn-style-flat.cf-one-half {
+  display: flex;
+  justify-content: center;
+}
+
+/* Estilo de los botones a redes sociales o siguenos */
+.bottom-b.card {
+  border: none;
+}
+
+.siguenos {
+  display: flex;
+  justify-content: center;
+  align-items: first baseline;
+  margin: 4em 0;
+}
+section.siguenos p {
+  color: #9c9c9c;
+  font-size: 18px;
+}
+/* Estilo del footer */
+.footer .grid-child {
+  justify-content: center;
+  padding: 1.5rem 0;
+}
+.footer {
+  background-color: #004E60;
+  background-image: none;
+}
+.footer p {
+  margin-bottom: 0;
+}
+/* Cambio de fondo back to top link */
+.back-to-top-link:hover, .back-to-top-link:focus {
+  background-color: #f4912b;
+}
+
+/* Estilo de los libros */
+.doc {
+  display: flex;
+  justify-content: center;
+}
+.portada {
+  flex-basis: 300px;
+}
+.portada img {
+  border: 1px solid #d5d5d5;
+  width: 200px;
+}
+.doc-content {
+  max-width: 400px;
+}
+.tituloDocumento h2, .tituloDocumento h2 a, h2.tituloEvento, h2.tituloVideo {
+  color: #00809b;
+  line-height: 1;
+  text-decoration: none;
+}
+.botonPDF {
+  margin-bottom: 1.3em;
+}
+.autoresDocumento {
+  font-size: 17px;
+  font-weight: 100;
+  font-style: italic;  
+}
+.yearDocumento {
+  font-size: 20px;
+  font-weight: 300;
+  color: #75a8b9;  
+}
+.hrDoc {
+  max-width: 88px;
+  border-top: 3px solid #00809b;
+}
+/* Esto cambia el estilo de los botones de navegación de documentos y quizas de eventos */
+.page-item.active .page-link {
+  background-color: #004e60;
+  border-color: #072228;
+}
+/* Estilo para la sección de videos */
+.otrosDatosVideo {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.fechaVideo {
+  font-size: 17px;
+  margin-top: 9px;
+}
+iframe {
+  border: 9px solid #00809b;
+  aspect-ratio: 16 / 9;
+  /*max-width: 100%;*/
+  border-radius: 10px;
+  width: 70%;
+}
+
+/* Estilo de los eventos */
+.eventos, .video {
+  text-align: center;  
+  margin: 0 auto;
+}
+.fotoEvento img {
+  width: 400px; 
+  border: 1px solid gray;
+}
+.fechaEvento, .fechaVideo {
+  /*font-size: 20px;*/
+  color: #75a8b9;
+  font-weight: 900;
+}
+hr.lineaHorizontal {
+	width: 200px;
+	height: 2px;
+	margin: 2em auto;
+	color: #4f4f4f;
+}
+
+
+/* ########################################## TABLETS ######################################### */
+  @media (max-width: 992px) {
+    .navbar.navbar-expand-lg.navbar-light {
+        justify-self: unset;
+      }
+      .grid-child.container-nav {
+        grid-template-columns: 200px auto;
+      }
+    .metismenu .active {
+        background: none;
+    }
+    .metismenu .active a {
+        text-decoration: none !important;
+    }
+    .metismenu.mod-menu .metismenu-item > a:hover {
+      text-decoration: none;
+    }  
+    #acercaDe {
+      grid-template-columns: 250px 400px;     
+    }
+    /* Cambio de tamaños del formulario y Datos de contacto para que entre el correo */
+    .datosYformulario {
+      column-gap: 1em;
+    }
+    .datosContacto {
+      padding: 1em;
+    }
+    .datosContacto p, .email-texto a {
+      font-size: 14px;
+    }
+    address {
+      column-gap: 15px;
+    }
+    .bigger-pound {
+      font-size: 17px;
+    }    
+  }
+/* ########################################## CELULARES ######################################### */
+
+  @media (max-width: 767px) {
+    /* Este código centra los elementos del header y los pone en una sola columna */
+    .grid-child.container-nav {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      /* Este código justifica a la derecha el botón del menú colapsable */
+    .navbar.navbar-expand-lg.navbar-light {
+        justify-self: end;
+    }
+    /* Este código mueve a la derecha el botón X colapsable */
+    .navbar.navbar-expand-lg.navbar-light {
+        display: flex;
+        justify-content: end;
+    }
+    /* Este codigo alinea las listas y las pone al centro */
+    .metismenu.mod-menu .metismenu-item {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+    }
+    /* AQUI */  
+
+    /* Cambia la disposición del grid */
+    #acercaDe {
+      grid-template-columns: 1fr;
+    }
+    #acercaDe img {
+      grid-row: 2/3;
+      justify-self: center;
+      margin-top: 2em;
+    }
+    /* Cambio en celulares de Datos y Contacto */
+    .datosYformulario {
+      grid-template-columns: 1fr;
+    }
+    /* Estilo de los Libros y documentos */
+    .doc {
+      flex-direction: column;
+      align-items: center;
+    }
+    .tituloDocumento h2 {
+      margin-top: 1em;
+      text-align: center;
+    }
+    .autoresDocumento, .yearDocumento {
+      text-align: center;
+    }
+    .hrDoc {
+      margin: 1em auto;
+    }
+    /* Estilo de eventos */
+    .fotoEvento img {
+      width: 250px;
+    }
+    /* Este estilo centra los botones o números de navegación entre documentos en celulares*/
+    .com-content-category-blog__navigation.w-100 {
+      display: flex;
+      flex-direction: column-reverse;
+      text-align: center;
+    }
+    .pagination.ms-0.mb-4 {
+      justify-content: center;
+    }
+    /* Estilo de la caja de video */
+    iframe {
+      width: 96%;
+      border-width: 5px;
+    }
+    
+
+  }
+
+
