@@ -24,191 +24,358 @@
 		--template-text-light: #ffffff;
 		--template-link-color: #2a69b8;
 		--template-special-color: #001B4C;
-		
 	}</style>
 	<style>#cf_1 .cf-control-group[data-key="2"] {
-                --button-border-radius: 3px;
---button-padding: 11px 15px;
---button-color: #ffffff;
---button-font-size: 15px;
---button-background-color: #f4912b;
-
-            }
-        </style>
+        --button-border-radius: 3px;
+        --button-padding: 11px 15px;
+        --button-color: #ffffff;
+        --button-font-size: 15px;
+        --button-background-color: #f4912b;
+    }</style>
 	<style>.convertforms {
-                --color-primary: #4285F4;
---color-success: #0F9D58;
---color-danger: #d73e31;
---color-warning: #F4B400;
---color-default: #444;
---color-grey: #ccc;
-
-            }
-        </style>
+        --color-primary: #4285F4;
+        --color-success: #0F9D58;
+        --color-danger: #d73e31;
+        --color-warning: #F4B400;
+        --color-default: #444;
+        --color-grey: #ccc;
+    }</style>
 	<style>#cf_1 {
-                --font: Arial;
---max-width: 500px;
---background-color: rgba(255, 255, 255, 1);
---border-radius: 0px;
---control-gap: 10px;
---label-color: #888888;
---label-size: 15px;
---label-weight: 400;
---input-color: #888888;
---input-placeholder-color: #88888870;
---input-text-align: left;
---input-background-color: #ffffff;
---input-border-color: #cccccc;
---input-border-radius: 3px;
---input-size: 15px;
---input-padding: 10px 10px;
-
-            }
-        </style>
+        --font: Arial;
+        --max-width: 500px;
+        --background-color: rgba(255, 255, 255, 1);
+        --border-radius: 0px;
+        --control-gap: 10px;
+        --label-color: #888888;
+        --label-size: 15px;
+        --label-weight: 400;
+        --input-color: #888888;
+        --input-placeholder-color: #88888870;
+        --input-text-align: left;
+        --input-background-color: #ffffff;
+        --input-border-color: #cccccc;
+        --input-border-radius: 3px;
+        --input-size: 15px;
+        --input-padding: 10px 10px;
+    }</style>
 	<style>.cf-field-hp {
-				display: none;
-				position: absolute;
-				left: -9000px;
-			}</style>
+		display: none;
+		position: absolute;
+		left: -9000px;
+	}
+    .grecaptcha-badge {
+        visibility: hidden;
+    }
+    /* Ajustes para igualar la captura */
+    #contacto .cf-text-center {
+        text-align: center;
+    }
+    #contacto .cf-btn.cf-one-half {
+        min-width: 220px;
+        background-color: #f4912b;
+        color: #ffffff;
+        border: none;
+        border-radius: 3px;
+        padding: 11px 15px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    #contacto .cf-btn.cf-one-half:hover {
+        background-color: #e07e1a;
+    }
+    #contacto .cf-btn.cf-one-half:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+    #contacto .cf-recaptcha-v3-text-badge {
+        font-size: 12px;
+        color: #888888;
+        line-height: 1.4;
+        margin-top: 6px;
+    }
+    #contacto .cf-recaptcha-v3-text-badge a {
+        color: #666666;
+        text-decoration: none;
+    }
+    #contacto .cf-response {
+        display: none;
+        padding: 10px 12px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+    #contacto .cf-response.success {
+        display: block;
+        background-color: #e6f4ea;
+        color: #137333;
+        border: 1px solid #b7dfc1;
+    }
+    #contacto .cf-response.error {
+        display: block;
+        background-color: #fce8e6;
+        color: #c5221f;
+        border: 1px solid #f5c6c4;
+    }
+    </style>
 
     <script src="media/vendor/metismenujs/js/metismenujs.min.js?1.4.0" defer></script>
-	
 	<script src="media/system/js/core.min.js?3ff555"></script>
-	
 	<script src="media/vendor/jquery/js/jquery.min.js?3.7.1"></script>
 	<script src="media/vendor/jquery/js/jquery-noconflict.min.js?3.7.1"></script>
 	<script src="media/templates/site/cassiopeia/js/template.min.js?3ff555" type="module"></script>
 	<script src="media/vendor/bootstrap/js/collapse.min.js?5.3.8" type="module"></script>
 	<script src="media/templates/site/cassiopeia/js/mod_menu/menu-metismenu.min.js?3ff555" defer></script>
 	<script src="media/system/js/messages.min.js?3ff555" type="module"></script>
-	
-	
-	
-	
-	
-	
 
   	<link rel="stylesheet" type="text/css" href="media/templates/site/cassiopeia_serg_child/css/otro.css">
 </head>
 
 <body class="site com_content wrapper-fluid view-article no-layout no-task itemid-101">
     <header class="header container-header full-width">
+        <div class="grid-child container-nav">
+            <div id="mod-custom109" class="mod-custom custom">
+                <div class="d-none d-lg-block"><a href="index.html"> <img src="images/template/logo.png" alt="" width="200" height="231" loading="lazy" data-path="local-images:/template/logo.png" /> </a></div>
+                <div class="d-none d-md-block d-lg-none"><a href="index.html"> <img src="images/template/logo.png" alt="" width="200" height="231" loading="lazy" data-path="local-images:/template/logo.png" /> </a></div>
+                <div class="d-md-none"><a href="index.html"> <img src="images/template/logo-w150.png" alt="" width="150" height="173" loading="lazy" data-path="local-images:/template/logo-w150.png" /> </a></div>
+            </div>
 
-        
-        
-        
-                    <div class="grid-child container-nav">
-                                    
-<div id="mod-custom109" class="mod-custom custom">
-    <div class="d-none d-lg-block"><a href="index.html"> <img src="images/template/logo.png" alt="" width="200" height="231" loading="lazy" data-path="local-images:/template/logo.png" /> </a></div>
-<div class="d-none d-md-block d-lg-none"><a href="index.html"> <img src="images/template/logo.png" alt="" width="200" height="231" loading="lazy" data-path="local-images:/template/logo.png" /> </a></div>
-<div class="d-md-none"><a href="index.html"> <img src="images/template/logo-w150.png" alt="" width="150" height="173" loading="lazy" data-path="local-images:/template/logo-w150.png" /> </a></div></div>
-
-<nav class="navbar navbar-expand-lg navbar-light" aria-label="Main Menu">
-    <button class="navbar-toggler collapsed d-flex d-lg-none flex-column justify-content-around" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1" aria-controls="navbar1" aria-expanded="false" aria-label="Alternar navegación">
-        <span class="toggler-icon top-bar" aria-hidden="true"></span>
-        <span class="toggler-icon middle-bar" aria-hidden="true"></span>
-        <span class="toggler-icon bottom-bar" aria-hidden="true"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbar1">
-        <ul class="mod-menu mod-menu_dropdown-metismenu metismenu mod-list ">
-<li class="metismenu-item item-101 level-1 default current active"><a href="index.html" aria-current="page">Quienes Somos</a></li><li class="metismenu-item item-102 level-1"><a href="documentos-y-libros.html" >Documentos y Libros</a></li><li class="metismenu-item item-103 level-1"><a href="videos.html" >Videos</a></li><li class="metismenu-item item-104 level-1"><a href="articulos.html" >Artículos</a></li><li class="metismenu-item item-105 level-1"><a href="eventos.html" >Eventos</a></li><li class="metismenu-item item-106 level-1"><a href="observatorio.html">Observatorio Anticorrupción</a></li></ul>
-    </div>
-</nav>
-                                            </div>
-            </header>
+            <nav class="navbar navbar-expand-lg navbar-light" aria-label="Main Menu">
+                <button class="navbar-toggler collapsed d-flex d-lg-none flex-column justify-content-around" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1" aria-controls="navbar1" aria-expanded="false" aria-label="Alternar navegación">
+                    <span class="toggler-icon top-bar" aria-hidden="true"></span>
+                    <span class="toggler-icon middle-bar" aria-hidden="true"></span>
+                    <span class="toggler-icon bottom-bar" aria-hidden="true"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbar1">
+                    <ul class="mod-menu mod-menu_dropdown-metismenu metismenu mod-list ">
+                        <li class="metismenu-item item-101 level-1 default current active"><a href="index.html" aria-current="page">Quienes Somos</a></li>
+                        <li class="metismenu-item item-102 level-1"><a href="documentos-y-libros.html">Documentos y Libros</a></li>
+                        <li class="metismenu-item item-103 level-1"><a href="videos.html">Videos</a></li>
+                        <li class="metismenu-item item-104 level-1"><a href="articulos.html">Artículos</a></li>
+                        <li class="metismenu-item item-105 level-1"><a href="eventos.html">Eventos</a></li>
+                        <li class="metismenu-item item-106 level-1"><a href="observatorio.html">Observatorio Anticorrupción</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
 
     <div class="site-grid">
-        
-        
-        
-        
         <div class="grid-child container-component">
-            
-            
             <div id="system-message-container" aria-live="polite"></div>
 
             <main>
-            <div class="com-content-article item-page">
-    <meta itemprop="inLanguage" content="es-ES">
-    
-    
-        
-        
-    
-    
-        
-                                                <div class="com-content-article__body">
-        <article id="quienes-somos">
-<h1>QUIÉNES SOMOS</h1>
-<section id="acercaDe"><img class="d-none d-lg-block d-md-block" src="images/intro-logo.png" alt="Logo de la Fundación." width="200" height="527" loading="lazy" data-path="local-images:/intro-logo.png" /> <img class="d-md-none" src="images/intro-logo-mobile.png" alt="Logo de la Fundación." width="150" height="261" loading="lazy" data-path="local-images:/intro-logo-mobile.png" />
-<div id="textoAcercaDe">
-<p>La Fundación Vicente Pazos Kanki fue fundada en 2010 con el propósito de generar pensamiento pluralista y democrático sobre Bolivia y su desarrollo. Sus actividades son la investigación social, la organización de reuniones de difusión, discusión y debate, y la capacitación de jóvenes en los temas más relevantes para el conocimiento del país y su transformación.</p>
-<p>La Fundación obedece a una línea ideológica democrática, institucionalista y progresista, y se posiciona en contra del autoritarismo político, la exclusión social y el racismo.</p>
-<p>No se trata de una institución partidista. Está abierta a todos los puntos de vista que se inscriban en un marco democrático y muestren amor por Bolivia. En esta página el usuario podrá encontrar nuestros documentos, libros, artículos y videos, realizados para dilucidar los desafíos fundamentales del desarrollo nacional y los temas de cada coyuntura. También encontrará invitaciones para participar en nuestra actividades.</p>
-</div>
-</section>
-<hr />
-<section id="contacto">
-<h2>Contacto</h2>
-<div class="datosYformulario">
-<div class="datosContacto"><address class="telefono"><img src="images/template/phone.svg" alt="Icono Teléfono. " width="43" />
-<div class="telefono-texto">
-<h4>Teléfono</h4>
-<p>2979884</p>
-</div>
-</address><hr /><address class="email"><img src="images/template/email.svg" alt="Icono email. " width="43" />
-<div class="email-texto">
-<h4>Correo electrónico</h4>
-<a href="mailto:info@fvpk.org">info<span class="bigger-pound">@</span>fundacionvicentepazoskanki.org.bo</a></div>
-</address><hr /><address><img src="images/template/time.svg" alt="Icono Horario. " width="43" />
-<div class="horario-texto">
-<h4>Horario de atención</h4>
-<p>Lunes a viernes: 9:00 - 18:30</p>
-</div>
-</address><hr /><address class="direccion-pers">
-<p>Av. Ballivian, entre calles 17 y 18 de Calacoto, Edificio Green Tower, piso 19. La Paz, Bolivia</p>
-</address></div>
-</div>
-</section>
-</article>     </div>
+                <div class="com-content-article item-page">
+                    <meta itemprop="inLanguage" content="es-ES">
+                    <div class="com-content-article__body">
+                        <article id="quienes-somos">
+                            <h1>QUIÉNES SOMOS</h1>
+                            <section id="acercaDe">
+                                <img class="d-none d-lg-block d-md-block" src="images/intro-logo.png" alt="Logo de la Fundación." width="200" height="527" loading="lazy" data-path="local-images:/intro-logo.png" />
+                                <img class="d-md-none" src="images/intro-logo-mobile.png" alt="Logo de la Fundación." width="150" height="261" loading="lazy" data-path="local-images:/intro-logo-mobile.png" />
+                                <div id="textoAcercaDe">
+                                    <p>La Fundación Vicente Pazos Kanki fue fundada en 2010 con el propósito de generar pensamiento pluralista y democrático sobre Bolivia y su desarrollo. Sus actividades son la investigación social, la organización de reuniones de difusión, discusión y debate, y la capacitación de jóvenes en los temas más relevantes para el conocimiento del país y su transformación.</p>
+                                    <p>La Fundación obedece a una línea ideológica democrática, institucionalista y progresista, y se posiciona en contra del autoritarismo político, la exclusión social y el racismo.</p>
+                                    <p>No se trata de una institución partidista. Está abierta a todos los puntos de vista que se inscriban en un marco democrático y muestren amor por Bolivia. En esta página el usuario podrá encontrar nuestros documentos, libros, artículos y videos, realizados para dilucidar los desafíos fundamentales del desarrollo nacional y los temas de cada coyuntura. También encontrará invitaciones para participar en nuestra actividades.</p>
+                                </div>
+                            </section>
+                            <hr />
+                            <section id="contacto">
+                                <h2>Contacto</h2>
+                                <div class="datosYformulario">
+                                    <div class="formulario">
+                                        <h3>Consultas, preguntas, mensajes. Escríbenos!</h3>
+                                        <div id="cf_1" class="convertforms cf cf-img-above cf-form-bottom cf-success-hideform cf-hasLabels cf-labelpos-top cf-init" data-id="1">
+                                            <form name="cf1" id="cf1" method="post" action="#">
+                                                <div class="cf-form-wrap cf-col-16" style="background-color:none">
+                                                    <div class="cf-response" role="status" aria-live="polite" aria-atomic="true" id="cf_1_response"></div>
 
-        
+                                                    <div class="cf-fields">
+                                                        <div class="cf-control-group" data-key="1" data-name="name" data-type="text" data-required="">
+                                                            <div class="cf-control-label">
+                                                                <label class="cf-label" for="form1_name">
+                                                                    Escriba su nombre <span class="cf-required-label">*</span>
+                                                                </label>
+                                                            </div>
+                                                            <div class="cf-control-input">
+                                                                <input type="text" name="name" id="form1_name" aria-label="Escriba su nombre" required aria-required="true" placeholder="Escriba su nombre" class="cf-input">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="cf-control-group" data-key="0" data-name="email" data-type="email" data-required="">
+                                                            <div class="cf-control-label">
+                                                                <label class="cf-label" for="form1_email">
+                                                                    Ingrese su email <span class="cf-required-label">*</span>
+                                                                </label>
+                                                            </div>
+                                                            <div class="cf-control-input">
+                                                                <input type="email" name="email" id="form1_email" aria-label="Ingrese su email" required aria-required="true" placeholder="Ingrese su email" class="cf-input" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" title="Ingresa un correo electrónico válido">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="cf-control-group" data-key="3" data-name="textarea_3" data-type="textarea" data-required="">
+                                                            <div class="cf-control-label">
+                                                                <label class="cf-label" for="form1_textarea3">
+                                                                    Mensaje, duda, consulta, etc <span class="cf-required-label">*</span>
+                                                                </label>
+                                                            </div>
+                                                            <div class="cf-control-input">
+                                                                <textarea name="message" id="form1_textarea3" aria-label="Mensaje, duda, consulta, etc" required aria-required="true" placeholder="" class="cf-input" rows="3"></textarea>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="cf-control-group" data-key="2" data-name="submit_2" data-type="submit">
+                                                            <div class="cf-control-input">
+                                                                <div class="cf-text-center">
+                                                                    <button type="submit" id="cf1_submit" class="cf-btn cf-one-half">
+                                                                        <span class="cf-btn-text">Enviar</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <fieldset class="cf-control-group" data-key="4" data-name="recaptchaaio_4" data-type="recaptchaaio">
+                                                            <legend class="cf-label">
+                                                                reCAPTCHA <span class="cf-required-label">*</span>
+                                                            </legend>
+                                                            <div class="cf-control-input">
+                                                                <div class="cf-recaptcha-v3-text-badge">
+                                                                    Este sitio está protegido por reCAPTCHA y se aplican la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y los <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos de servicio</a> de Google.
+                                                                </div>
+                                                            </div>
+                                                        </fieldset>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Campo honeypot anti-spam -->
+                                                <div class="cf-field-hp">
+                                                    <label for="cf-field-6b26e31a8a82d" class="cf-label">Phone</label>
+                                                    <input type="text" name="hnpt" id="cf-field-6b26e31a8a82d" autocomplete="off" class="cf-input">
+                                                </div>
+                                            </form>
                                         </div>
+                                    </div>
 
+                                    <div class="datosContacto">
+                                        <address class="telefono">
+                                            <img src="images/template/phone.svg" alt="Icono Teléfono. " width="43" />
+                                            <div class="telefono-texto">
+                                                <h4>Teléfono</h4>
+                                                <p>2979884</p>
+                                            </div>
+                                        </address>
+                                        <hr />
+                                        <address class="email">
+                                            <img src="images/template/email.svg" alt="Icono email. " width="43" />
+                                            <div class="email-texto">
+                                                <h4>Correo electrónico</h4>
+                                                <a href="mailto:info@fundacionvicentepazoskanki.org.bo">info<span class="bigger-pound">@</span>fundacionvicentepazoskanki.org.bo</a>
+                                            </div>
+                                        </address>
+                                        <hr />
+                                        <address>
+                                            <img src="images/template/time.svg" alt="Icono Horario. " width="43" />
+                                            <div class="horario-texto">
+                                                <h4>Horario de atención</h4>
+                                                <p>Lunes a viernes: 9:00 - 18:30</p>
+                                            </div>
+                                        </address>
+                                        <hr />
+                                        <address class="direccion-pers">
+                                            <p>Av. Ballivian, entre calles 17 y 18 de Calacoto, Edificio Green Tower, piso 19. La Paz, Bolivia</p>
+                                        </address>
+                                    </div>
+                                </div>
+                            </section>
+                        </article>
+                    </div>
+                </div>
             </main>
-            
         </div>
 
-        
-        
-                <div class="grid-child container-bottom-b">
-            <div class="bottom-b card ">
-        <div class="card-body">
-                
-<div id="mod-custom111" class="mod-custom custom">
-    <section class="siguenos">
-<p>Síguenos en:  </p>
-<a href="https://www.facebook.com/FVPK.BO" target="_blank" rel="noopener"><img src="images/fb-orange.svg" alt="Facebook. " width="35px" /></a>     <a href="https://www.youtube.com/channel/UCnvzlSBtkD5TfmV5evT2cgA" target="_blank" rel="noopener"><img src="images/youtube-orange2.svg" alt="Canal de Youtube." width="35px" /></a></section></div>
-    </div>
-</div>
-
-        </div>
+        <div class="grid-child container-bottom-b">
+            <div class="bottom-b card">
+                <div class="card-body">
+                    <div id="mod-custom111" class="mod-custom custom">
+                        <section class="siguenos">
+                            <p>Síguenos en:  </p>
+                            <a href="https://www.facebook.com/FVPK.BO" target="_blank" rel="noopener"><img src="images/fb-orange.svg" alt="Facebook. " width="35px" /></a>     
+                            <a href="https://www.youtube.com/channel/UCnvzlSBtkD5TfmV5evT2cgA" target="_blank" rel="noopener"><img src="images/youtube-orange2.svg" alt="Canal de Youtube." width="35px" /></a>
+                        </section>
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
 
-        <footer class="container-footer footer full-width">
+    <footer class="container-footer footer full-width">
         <div class="grid-child">
-            
-<div id="mod-custom113" class="mod-custom custom">
-    <p>© 2026 - Fundación Vicente Pazos Kanki</p></div>
-
+            <div id="mod-custom113" class="mod-custom custom">
+                <p>© 2026 - Fundación Vicente Pazos Kanki</p>
+            </div>
         </div>
     </footer>
-    
-            <a href="#top" id="back-top" class="back-to-top-link" aria-label="Volver arriba">
-            <span class="icon-arrow-up icon-fw" aria-hidden="true"></span>
-        </a>
-    
-    
+
+    <a href="#top" id="back-top" class="back-to-top-link" aria-label="Volver arriba">
+        <span class="icon-arrow-up icon-fw" aria-hidden="true"></span>
+    </a>
+
+    <script>
+        // Si quieres guardar los mensajes en Google Sheets y recibir correo,
+        // pega aquí la URL /exec de tu Google Apps Script (o usa Formspree).
+        const CONTACTO_SCRIPT_URL = 'PEGA_AQUI_TU_URL_EXEC';
+
+        document.getElementById('cf1').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const resp = document.getElementById('cf_1_response');
+            const btn = document.getElementById('cf1_submit');
+            const btnText = btn.querySelector('.cf-btn-text');
+
+            // Filtro anti-spam honeypot
+            if (document.getElementById('cf-field-6b26e31a8a82d').value !== '') {
+                return;
+            }
+
+            if (!CONTACTO_SCRIPT_URL || CONTACTO_SCRIPT_URL.includes('PEGA_AQUI')) {
+                resp.className = 'cf-response error';
+                resp.textContent = 'Falta configurar la URL de envío (CONTACTO_SCRIPT_URL).';
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.textContent = 'Enviando...';
+            resp.className = 'cf-response';
+            resp.textContent = '';
+
+            const payload = {
+                tipo: 'contacto',
+                nombre: document.getElementById('form1_name').value.trim(),
+                email: document.getElementById('form1_email').value.trim(),
+                mensaje: document.getElementById('form1_textarea3').value.trim()
+            };
+
+            try {
+                const res = await fetch(CONTACTO_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const out = await res.json();
+                if (out.status === 'ok') {
+                    resp.className = 'cf-response success';
+                    resp.textContent = '¡Gracias por escribirnos! Tu mensaje fue enviado correctamente.';
+                    this.reset();
+                } else {
+                    throw new Error(out.message || 'Error al enviar');
+                }
+            } catch (err) {
+                resp.className = 'cf-response error';
+                resp.textContent = 'No se pudo enviar el mensaje. Intenta nuevamente o escríbenos a info@fundacionvicentepazoskanki.org.bo';
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Enviar';
+            }
+        });
+    </script>
 </body>
 </html>
