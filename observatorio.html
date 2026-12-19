@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
@@ -254,6 +254,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
     }
 
     .member-name {
@@ -349,6 +350,12 @@
     .btn-primary:hover {
       background-color: var(--obs-crimson-dark);
       transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-secondary {
@@ -1020,19 +1027,19 @@
 
             <div class="form-group">
               <label>35. Comparte hasta dos trabajos periodísticos que permitan conocer tu experiencia</label>
-              <div class="team-member-card">
+              <div class="team-member-card" id="trabajo-card-1">
                 <strong>Trabajo 1</strong>
-                <input type="text" placeholder="Título del trabajo" style="margin:6px 0;" />
-                <input type="text" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
-                <input type="date" style="margin:6px 0;" />
-                <input type="url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
+                <input type="text" name="trab1_titulo" placeholder="Título del trabajo" style="margin:6px 0;" />
+                <input type="text" name="trab1_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
+                <input type="date" name="trab1_fecha" style="margin:6px 0;" />
+                <input type="url" name="trab1_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
               </div>
-              <div class="team-member-card">
+              <div class="team-member-card" id="trabajo-card-2">
                 <strong>Trabajo 2</strong>
-                <input type="text" placeholder="Título del trabajo" style="margin:6px 0;" />
-                <input type="text" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
-                <input type="date" style="margin:6px 0;" />
-                <input type="url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
+                <input type="text" name="trab2_titulo" placeholder="Título del trabajo" style="margin:6px 0;" />
+                <input type="text" name="trab2_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
+                <input type="date" name="trab2_fecha" style="margin:6px 0;" />
+                <input type="url" name="trab2_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
               </div>
             </div>
 
@@ -1081,6 +1088,7 @@
             <h3 style="color:var(--fvpk-teal); font-size:1.7rem; margin-bottom:10px;">¡Gracias por presentar tu investigación!</h3>
             <p>Tu postulación ha sido recibida.</p>
             <p>Un Comité Seleccionador independiente evaluará las propuestas de acuerdo con los criterios y ponderaciones establecidos en las Bases de Convocatoria.</p>
+            <p id="codigo-registro-wrap" style="margin-top:10px; font-size:1.05rem; color:var(--fvpk-teal-dark);"></p>
             <p style="margin-top:12px;">Consultas: <strong>info@fundacionvicentepazoskanki.org.bo</strong></p>
             <p style="margin-top:12px; font-style:italic; color:var(--obs-crimson);"><strong>Investigar es una forma de exigir respuestas.</strong></p>
           </div>
@@ -1114,6 +1122,9 @@
   </footer>
 
   <script>
+    // REEMPLAZA ESTA LÍNEA CON TU URL /exec DE GOOGLE APPS SCRIPT
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzji_QC5PxzMTGXQ9OvCZ1febl8qENNVW7hCZu5XL_sjmZwdOKqU9w7AiBPD-Ooizrsw/exec';
+
     function toggleFormulario() {
       const sec = document.getElementById('formulario-section');
       sec.classList.toggle('open');
@@ -1192,11 +1203,153 @@
       a.click();
     }
 
-    document.getElementById('postulacionForm').addEventListener('submit', function(e) {
+    function archivoABase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64: reader.result.split(',')[1]
+        });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('postulacionForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      this.style.display = 'none';
-      document.getElementById('pantalla-final').style.display = 'block';
-      document.getElementById('pantalla-final').scrollIntoView({ behavior: 'smooth' });
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Enviando postulación...';
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PEGA_AQUI')) {
+        alert('Falta configurar la URL de Google Apps Script (APPS_SCRIPT_URL) en el código.');
+        btn.disabled = false;
+        btn.textContent = 'Enviar postulación';
+        return;
+      }
+
+      const getChecked = (name) =>
+        Array.from(this.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value).join(', ');
+
+      try {
+        // Leer adjuntos
+        const cartaFile = document.getElementById('p34').files[0];
+        const carta = cartaFile ? await archivoABase64(cartaFile) : null;
+        const cvFiles = Array.from(document.getElementById('p36').files);
+        const cvs = await Promise.all(cvFiles.map(archivoABase64));
+
+        // Leer integrantes
+        const integrantes = Array.from(document.querySelectorAll('#integrantes-container .team-member-card')).map(card => ({
+          nombre: card.querySelector('[name^="int_nombre_"]')?.value || '',
+          nacionalidad: card.querySelector('[name^="int_nac_"]')?.value || '',
+          residencia: card.querySelector('[name^="int_res_"]')?.value || '',
+          email: card.querySelector('[name^="int_email_"]')?.value || '',
+          telefono: card.querySelector('[name^="int_tel_"]')?.value || '',
+          medio: card.querySelector('[name^="int_medio_"]')?.value || '',
+          rol: card.querySelector('[name^="int_rol_"]')?.value || ''
+        }));
+
+        // Leer presupuesto
+        const presupuesto = [];
+        this.querySelectorAll('.budget-input').forEach(inp => {
+          const tr = inp.closest('tr');
+          presupuesto.push({
+            concepto: tr.cells[0].textContent.trim(),
+            monto: Number(inp.value) || 0,
+            justificacion: tr.cells[2].querySelector('input')?.value || ''
+          });
+        });
+
+        // Leer trabajos anteriores
+        const trabajos = [
+          {
+            titulo: this.trab1_titulo.value,
+            medio: this.trab1_medio.value,
+            fecha: this.trab1_fecha.value,
+            url: this.trab1_url.value
+          },
+          {
+            titulo: this.trab2_titulo.value,
+            medio: this.trab2_medio.value,
+            fecha: this.trab2_fecha.value,
+            url: this.trab2_url.value
+          }
+        ].filter(t => t.titulo || t.url);
+
+        const payload = {
+          modalidad: this.querySelector('input[name="p1_modalidad"]:checked')?.value || '',
+          nombre: this.p2_nombre.value,
+          ci: this.p3_ci.value,
+          nacionalidad: this.p4_nacionalidad.value,
+          residencia: this.p5_residencia.value,
+          email: this.p6_email.value,
+          telefono: this.p7_telefono.value,
+          situacion: this.p8_situacion.value,
+          medio: this.p9_medio.value,
+          trayectoria: this.p10_trayectoria.value,
+          equipoNombre: this.p11_nombre_equipo.value,
+          equipoCantidad: this.p12_num_integrantes.value,
+          titulo: this.p15_titulo.value,
+          tema: this.p16_tema.value,
+          descripcion: this.p17_descripcion.value,
+          pregunta: this.p18_pregunta.value,
+          hipotesis: this.p19_hipotesis.value,
+          importancia: this.p20_importancia.value,
+          aporte: this.p21_aporte.value,
+          alcance: getChecked('p22_alcance'),
+          territorios: this.p22_territorios.value,
+          fuentes: getChecked('p23_fuentes'),
+          verificacion: this.p24_verificacion.value,
+          obstaculos: this.p25_obstaculos.value,
+          riesgos: getChecked('p26_riesgos'),
+          proteccion: this.p27_proteccion.value,
+          productos: getChecked('p28_producto'),
+          cronograma: {
+            revision: this.crono_1.value,
+            reporteria: this.crono_2.value,
+            obtencion: this.crono_3.value,
+            verificacion: this.crono_4.value,
+            edicion: this.crono_5.value,
+            publicacion: this.crono_6.value
+          },
+          presupuestoTotal: document.getElementById('budget-total').textContent,
+          presupuesto,
+          integrantes,
+          pubEstado: this.p31_publicacion.value,
+          pubMedio: this.p32_medio_pub.value,
+          pubEstrategia: this.p33_estrategia.value,
+          carta,
+          trabajos,
+          cvs,
+          conflicto: this.querySelector('input[name="p38_conflicto"]:checked')?.value || '',
+          conflictoDetalle: document.getElementById('conflicto-detalle').value
+        };
+
+        // text/plain evita el bloqueo preflight CORS en Google Apps Script
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const out = await res.json();
+        if (out.status === 'ok') {
+          this.style.display = 'none';
+          const fin = document.getElementById('pantalla-final');
+          document.getElementById('codigo-registro-wrap').innerHTML =
+            `Código de registro: <strong>${out.id}</strong>`;
+          fin.style.display = 'block';
+          fin.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          throw new Error(out.message || 'Error en el servidor');
+        }
+      } catch (err) {
+        alert('Ocurrió un error al enviar tu postulación. Verifica tu conexión e intenta nuevamente.');
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = 'Enviar postulación';
+      }
     });
   </script>
 </body>
