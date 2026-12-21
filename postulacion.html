@@ -641,7 +641,7 @@
         <div class="form-step-header">SECCIÓN 5. PRESUPUESTO Y PUBLICACIÓN</div>
 
         <div class="form-group">
-          <label>30. Presupuesto desglosado (solo números enteros en Bs)</label>
+          <label>30. Presupuesto desglosado (solo números enteros en Bs) <span class="req">*</span></label>
           <div class="table-wrap">
             <table class="form-table">
               <thead>
@@ -780,8 +780,8 @@
   <footer class="fvpk-footer">
     <div class="footer-inner">
       <div class="footer-contact">
-        <p><strong>Teléfono:</strong> 2979884</p>
-        <p><strong>Correo electrónico:</strong> info@fundacionvicentepazoskanki.org.bo</p>
+        <p><strong>Teléfono:</strong> 591-7091274</p>
+        <p><strong>Correo electrónico:</strong> fundacionvicentepazoskanki@gmail.com</p>
         <p><strong>Horario de atención:</strong> Lunes a viernes: 9:00 - 18:30</p>
         <p>Av. Ballivián, entre calles 17 y 18 de Calacoto, Edificio Green Tower, piso 19. La Paz, Bolivia</p>
       </div>
@@ -896,10 +896,15 @@
       e.preventDefault();
 
       const { sum, max } = calcTotal();
-      if (sum > max) {
-        alert(`El presupuesto total (Bs ${sum.toLocaleString('es-BO')}) supera el máximo permitido de Bs ${max.toLocaleString('es-BO')} para la modalidad seleccionada.`);
-        return;
-      }
+	if (sum <= 0) {
+  		alert('Debes completar el presupuesto desglosado (Pregunta 30). El monto total debe ser mayor a Bs 0.');
+  		document.querySelector('.budget-input').focus();
+  		return;
+	}
+	if (sum > max) {
+  		alert(`El presupuesto total (Bs ${sum.toLocaleString('es-BO')}) supera el máximo permitido de Bs ${max.toLocaleString('es-BO')} para la modalidad seleccionada.`);
+  		return;
+	}
 
       const btn = this.querySelector('button[type="submit"]');
       btn.disabled = true;
