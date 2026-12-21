@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Observatorio Anticorrupción | Fundación Vicente Pazos Kanki</title>
+  <style>
+    :root {
+      --fvpk-teal: #00768C;
+      --fvpk-teal-dark: #005b6d;
+      --fvpk-blue-light: #6F9DB0;
+      --fvpk-orange: #EE8B26;
+      --obs-crimson: #9A1B1E;
+      --obs-crimson-dark: #7a1416;
+      --bg-dark: #1f1f1f;
+      --text-main: #2d3748;
+      --text-muted: #5a6778;
+      --border-soft: #d9e2ec;
+      --surface: #f7fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* ===== CABECERA OFICIAL FVPK ===== */
+    .fvpk-header {
+      background-color: var(--bg-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cg fill='none' stroke='%23333333' stroke-width='1'%3E%3Cpath d='M30 0 L60 17.32 L60 51.96 L30 69.28 L0 51.96 L0 17.32 Z'/%3E%3Cpath d='M30 0 L30 34.64 M30 34.64 L60 51.96 M30 34.64 L0 51.96'/%3E%3Cpath d='M0 51.96 L30 69.28 L30 103.92 L0 86.6 Z M60 51.96 L30 69.28 L30 103.92 L60 86.6 Z'/%3E%3C/g%3E%3C/svg%3E");
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--fvpk-teal);
+    }
+
+    .fvpk-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fvpk-logo-link {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .fvpk-logo-link img {
+      max-height: 110px;
+      width: auto;
+      display: block;
+    }
+
+    .fvpk-logo-fallback {
+      display: none;
+      flex-direction: column;
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-top: 3px solid var(--fvpk-teal);
+      padding-top: 6px;
+    }
+    .fvpk-logo-fallback .l1 { color: var(--fvpk-orange); font-size: 13px; letter-spacing: 2px; }
+    .fvpk-logo-fallback .l2 { color: var(--fvpk-blue-light); font-size: 22px; }
+    .fvpk-logo-fallback .l3 { color: var(--fvpk-teal); font-size: 26px; }
+    .fvpk-logo-fallback .l4 { color: var(--fvpk-teal); font-size: 26px; }
+
+    /* Menú horizontal SIEMPRE visible (sin 3 líneas) */
+    .fvpk-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      list-style: none;
+    }
+
+    .fvpk-nav a {
+      color: #d6d9dc;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .fvpk-nav a:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .fvpk-nav a.active {
+      background-color: var(--fvpk-teal);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 8px 2px 8px 2px;
+      padding: 8px 18px;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    /* ===== HERO EN 2 COLUMNAS ===== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .obs-logo-card {
+      text-align: center;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .obs-logo-card img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-content h1 {
+      color: var(--fvpk-teal);
+      font-size: 2rem;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero-content h2 {
+      color: var(--obs-crimson);
+      font-size: 1.35rem;
+      margin: 22px 0 10px;
+    }
+
+    .hero-content p {
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pillar-item {
+      background: var(--surface);
+      border-left: 4px solid var(--fvpk-teal);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .pillar-item strong {
+      color: var(--fvpk-teal-dark);
+    }
+
+    /* ===== DIVISOR DECORATIVO — ○ — ===== */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 56px 0 42px;
+    }
+
+    .ornament-divider .line {
+      height: 2px;
+      flex: 1;
+      max-width: 280px;
+      background: linear-gradient(90deg, transparent, var(--fvpk-blue-light), transparent);
+    }
+
+    .ornament-divider .circle {
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--fvpk-teal);
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    /* ===== MIEMBROS DEL CONSEJO (3 + 2) ===== */
+    .section-title {
+      text-align: center;
+      color: var(--fvpk-teal);
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-size: 0.98rem;
+    }
+
+    .council-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto 32px;
+    }
+
+    .council-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .member-card {
+      text-align: center;
+    }
+
+    .member-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      border: 4px solid var(--fvpk-teal);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--fvpk-teal), var(--fvpk-blue-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 118, 140, 0.16);
+    }
+
+    .member-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .member-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a202c;
+      letter-spacing: 0.3px;
+    }
+
+    .member-role {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== EVENTOS O CONVOCATORIA ===== */
+    .callout-box {
+      border: 2px solid var(--obs-crimson);
+      border-radius: 14px;
+      padding: 36px 32px;
+      background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(154, 27, 30, 0.08);
+    }
+
+    .callout-badge {
+      display: inline-block;
+      background: var(--obs-crimson);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .callout-box h3 {
+      font-size: 1.8rem;
+      color: #1a202c;
+      margin-bottom: 10px;
+    }
+
+    .callout-box .lead {
+      max-width: 780px;
+      margin: 0 auto 20px;
+      color: var(--text-main);
+    }
+
+    .grant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .grant-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--fvpk-teal);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .grant-card.orange { border-top-color: var(--fvpk-orange); }
+    .grant-card.crimson { border-top-color: var(--obs-crimson); }
+
+    .grant-card strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--fvpk-teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .help-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== BOTONES DE ACCIÓN ===== */
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--obs-crimson);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--obs-crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--fvpk-teal);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--fvpk-teal-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ===== PIE DE PÁGINA FVPK ===== */
+    .fvpk-footer {
+      background: var(--bg-dark);
+      color: #d6d9dc;
+      padding: 36px 20px 20px;
+      margin-top: 64px;
+      border-top: 4px solid var(--fvpk-orange);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-contact p { margin-bottom: 4px; font-size: 0.92rem; }
+    .footer-contact strong { color: #ffffff; }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-row a {
+      display: inline-flex;
+      transition: transform 0.2s;
+    }
+    .social-row a:hover { transform: scale(1.1); }
+
+    .footer-copy {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid #333;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9aa0a6;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .council-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .council-row-3, .council-row-2 { grid-template-columns: 1fr; }
+      .callout-box { padding: 26px 18px; }
+      .cta-buttons a { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA OFICIAL FVPK (SIN MENÚ HAMBURGUESA) -->
+  <header class="fvpk-header">
+    <div class="fvpk-header-inner">
+      <a class="fvpk-logo-link" href="index.html" title="Fundación Vicente Pazos Kanki">
+        <img src="images/template/logo.png" alt="Fundación Vicente Pazos Kanki"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+        <div id="logoFallback" class="fvpk-logo-fallback">
+          <span class="l1">FUNDACIÓN</span>
+          <span class="l2">VICENTE</span>
+          <span class="l3">PAZOS</span>
+          <span class="l4">KANKI</span>
+        </div>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <ul class="fvpk-nav">
+          <li><a href="index.html">Quienes Somos</a></li>
+          <li><a href="documentos-y-libros.html">Documentos y Libros</a></li>
+          <li><a href="videos.html">Videos</a></li>
+          <li><a href="articulos.html">Artículos</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+          <li><a href="observatorio.html" class="active" aria-current="page">Observatorio Anticorrupción</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SECCIÓN PRINCIPAL EN 2 COLUMNAS -->
+    <section class="hero-grid">
+      <div class="obs-logo-card">
+        <img src="images/observatorio/logo-observatorio.jpg" alt="Logo Observatorio Anticorrupción"
+             onerror="this.style.display='none'; document.getElementById('obsSvgFallback').style.display='block';" />
+        <div id="obsSvgFallback" style="display:none;">
+          <svg viewBox="0 0 220 220" width="200" xmlns="http://www.w3.org/2000/svg" aria-label="Observatorio Anticorrupción">
+            <path d="M90 15 L125 28 L145 55 L182 88 L178 135 L155 152 L145 190 L105 195 L72 175 L58 132 L42 95 L55 50 Z" fill="#2e2e2e"/>
+            <circle cx="108" cy="105" r="36" fill="none" stroke="#ffffff" stroke-width="6"/>
+            <circle cx="108" cy="94" r="9" fill="#ffffff"/>
+            <path d="M90 120 C90 107, 126 107, 126 120 Z" fill="#ffffff"/>
+            <circle cx="88" cy="101" r="6" fill="#ffffff"/>
+            <path d="M77 119 C77 110, 99 110, 99 119 Z" fill="#ffffff"/>
+            <circle cx="128" cy="101" r="6" fill="#ffffff"/>
+            <path d="M117 119 C117 110, 139 110, 139 119 Z" fill="#ffffff"/>
+            <line x1="134" y1="131" x2="164" y2="161" stroke="#9A1B1E" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <div style="font-weight:800; font-size:1.25rem; color:#2e2e2e; margin-top:6px;">OBSERVATORIO</div>
+          <div style="font-weight:800; font-size:1.25rem; color:#9A1B1E;">ANTICORRUPCIÓN</div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>¿Qué es el Observatorio Anticorrupción?</h1>
+        <p>El Observatorio Anticorrupción es una plataforma independiente y plural impulsada por la <strong>Fundación Vicente Pazos Kanki</strong> para contribuir al fortalecimiento de la democracia y del Estado de derecho en Bolivia. Su labor es producir información rigurosa sobre la corrupción, promover la fiscalización del poder público y facilitar la participación ciudadana.</p>
+        <p>El Observatorio busca reunir a periodistas, especialistas, universidades, organizaciones de la sociedad civil, empresas e instituciones para impulsar reformas que fortalezcan la transparencia, la integridad pública y la rendición de cuentas.</p>
+
+        <h2>¿Qué hacemos?</h2>
+        <div class="pillars">
+          <div class="pillar-item">
+            <strong>Investigación y monitoreo:</strong> Documentamos hechos y patrones de corrupción mediante el análisis de datos, documentos públicos y testimonios. Damos seguimiento a casos de interés público.
+          </div>
+          <div class="pillar-item">
+            <strong>Fiscalización democrática:</strong> Elaboramos informes y propuestas de reforma para fortalecer los mecanismos de control y rendición de cuentas. Damos seguimiento a las respuestas de las instituciones competentes.
+          </div>
+          <div class="pillar-item">
+            <strong>Participación ciudadana y periodismo:</strong> Apoyamos el periodismo de investigación y promovemos el diálogo con medios, universidades y organizaciones de la sociedad civil para fortalecer la cultura de transparencia.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR — ○ — -->
+    <div class="ornament-divider" aria-hidden="true">
+      <div class="line"></div>
+      <div class="circle"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- MIEMBROS DEL CONSEJO (3 + 2) -->
+    <section id="consejo">
+      <h2 class="section-title">Miembros del Consejo</h2>
+      <p class="section-subtitle">Consejo consultivo plural e independiente del Observatorio Anticorrupción</p>
+
+      <div class="council-row-3">
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="images/observatorio/raul-penaranda.jpg" alt="Raúl Peñaranda U." onerror="this.parentElement.textContent='RP';" />
+          </div>
+          <div class="member-name">RAÚL PEÑARANDA U.</div>
+          <div class="member-role">Periodista y analista político</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="images/observatorio/gustavo-fernandez.jpg" alt="Gustavo Fernández S." onerror="this.parentElement.textContent='GF';" />
+          </div>
+          <div class="member-name">GUSTAVO FERNÁNDEZ S.</div>
+          <div class="member-role">Abogado</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="images/observatorio/gloria-ardaya.jpg" alt="Gloria Ardaya S." onerror="this.parentElement.textContent='GA';" />
+          </div>
+          <div class="member-name">GLORIA ARDAYA S.</div>
+          <div class="member-role">Socióloga</div>
+        </div>
+      </div>
+
+      <div class="council-row-2">
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="images/observatorio/juan-cristobal-soruco.jpg" alt="Juan Cristóbal Soruco Q." onerror="this.parentElement.textContent='JS';" />
+          </div>
+          <div class="member-name">JUAN CRISTÓBAL SORUCO Q.</div>
+          <div class="member-role">Periodista y analista político</div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-photo">
+            <img src="images/observatorio/gabriela-ichaso.jpg" alt="Gabriela Ichaso E." onerror="this.parentElement.textContent='GI';" />
+          </div>
+          <div class="member-name">GABRIELA ICHASO E.</div>
+          <div class="member-role">Abogada, periodista y escritora</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARADOR — ○ — -->
+    <div class="ornament-divider" aria-hidden="true">
+      <div class="line"></div>
+      <div class="circle"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- EVENTOS O CONVOCATORIA -->
+    <section id="convocatoria">
+      <h2 class="section-title">Eventos o Convocatoria</h2>
+      <p class="section-subtitle">Primera edición | Bolivia 2027</p>
+
+      <div class="callout-box">
+        <span class="callout-badge">Convocatoria Abierta</span>
+        <h3>CONCURSO - FONDO CONCURSABLE DE PERIODISMO DE INVESTIGACIÓN SOBRE CORRUPCIÓN Y PODER PÚBLICO</h3>
+        <p class="lead">Buscamos apoyar a periodistas bolivianos y extranjeros residentes en Bolivia que quieran investigar, documentar y revelar hechos, redes y mecanismos de corrupción y uso irregular de recursos públicos.</p>
+
+        <div class="grant-grid">
+          <div class="grant-card">
+            <strong>Bs 30.000</strong>
+            Investigación individual o local.
+          </div>
+          <div class="grant-card crimson">
+            <strong>Bs 50.000</strong>
+            Investigación colaborativa o transregional (equipos de 2 o más periodistas).
+          </div>
+          <div class="grant-card orange">
+            <strong>12 de febrero de 2027</strong>
+            Fecha límite de postulación. Duración estimada: 3 a 4 meses.
+          </div>
+          <div class="grant-card">
+            <strong>Acompañamiento integral</strong>
+            Editorial especializado, asesoramiento técnico y jurídico, y orientación sobre seguridad.
+          </div>
+        </div>
+
+        <p class="help-text" style="margin-bottom: 20px;">
+          Antes de comenzar, prepara tus datos de contacto, una descripción de tu investigación, un presupuesto estimado y enlaces o archivos de hasta dos trabajos periodísticos anteriores. Completar las 6 secciones toma entre 20 y 30 minutos.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="https://drive.google.com/file/d/1BP2MK6yDAZKbk6onW03gCAqkpl5rT7TB/view?usp=sharing" class="btn-secondary" target="_blank" rel="noopener">Ver convocatoria</a>
+          <a href="postulacion.html" class="btn-primary">Comenzar postulación</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA OFICIAL FVPK -->
+  <footer class="fvpk-footer">
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <p><strong>Teléfono:</strong> 2979884</p>
+        <p><strong>Correo electrónico:</strong> info@fundacionvicentepazoskanki.org.bo</p>
+        <p><strong>Horario de atención:</strong> Lunes a viernes: 9:00 - 18:30</p>
+        <p>Av. Ballivián, entre calles 17 y 18 de Calacoto, Edificio Green Tower, piso 19. La Paz, Bolivia</p>
+      </div>
+
+      <div class="social-row">
+        <span>Síguenos en:</span>
+        <a href="https://www.facebook.com/FVPK.BO" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#EE8B26"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UCnvzlSBtkD5TfmV5evT2cgA" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#EE8B26"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 - Fundación Vicente Pazos Kanki</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postulación - Observatorio Anticorrupción | Fundación Vicente Pazos Kanki</title>
+  <style>
+    :root {
+      --fvpk-teal: #00768C;
+      --fvpk-teal-dark: #005b6d;
+      --fvpk-blue-light: #6F9DB0;
+      --fvpk-orange: #EE8B26;
+      --obs-crimson: #9A1B1E;
+      --obs-crimson-dark: #7a1416;
+      --bg-dark: #1f1f1f;
+      --text-main: #2d3748;
+      --text-muted: #5a6778;
+      --border-soft: #d9e2ec;
+      --surface: #f7fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #f9fbfd;
+      line-height: 1.6;
+    }
+
+    /* ===== CABECERA OFICIAL FVPK ===== */
+    .fvpk-header {
+      background-color: var(--bg-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cg fill='none' stroke='%23333333' stroke-width='1'%3E%3Cpath d='M30 0 L60 17.32 L60 51.96 L30 69.28 L0 51.96 L0 17.32 Z'/%3E%3Cpath d='M30 0 L30 34.64 M30 34.64 L60 51.96 M30 34.64 L0 51.96'/%3E%3Cpath d='M0 51.96 L30 69.28 L30 103.92 L0 86.6 Z M60 51.96 L30 69.28 L30 103.92 L60 86.6 Z'/%3E%3C/g%3E%3C/svg%3E");
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--fvpk-teal);
+    }
+
+    .fvpk-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .fvpk-logo-link {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .fvpk-logo-link img {
+      max-height: 110px;
+      width: auto;
+      display: block;
+    }
+
+    .fvpk-logo-fallback {
+      display: none;
+      flex-direction: column;
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-top: 3px solid var(--fvpk-teal);
+      padding-top: 6px;
+    }
+    .fvpk-logo-fallback .l1 { color: var(--fvpk-orange); font-size: 13px; letter-spacing: 2px; }
+    .fvpk-logo-fallback .l2 { color: var(--fvpk-blue-light); font-size: 22px; }
+    .fvpk-logo-fallback .l3 { color: var(--fvpk-teal); font-size: 26px; }
+    .fvpk-logo-fallback .l4 { color: var(--fvpk-teal); font-size: 26px; }
+
+    .fvpk-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      list-style: none;
+    }
+
+    .fvpk-nav a {
+      color: #d6d9dc;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .fvpk-nav a:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .fvpk-nav a.active {
+      background-color: var(--fvpk-teal);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 8px 2px 8px 2px;
+      padding: 8px 18px;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    .page-intro {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-intro .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--fvpk-teal);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .page-intro .back-link:hover { text-decoration: underline; }
+
+    .page-intro h1 {
+      color: var(--obs-crimson);
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .page-intro p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* ===== FORMULARIO ===== */
+    .form-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 32px;
+      background: #ffffff;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-step-header {
+      background: var(--fvpk-teal);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin: 28px 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .form-step-header:first-of-type { margin-top: 0; }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1a202c;
+    }
+
+    .req { color: var(--obs-crimson); }
+
+    .help-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="url"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--fvpk-teal);
+      box-shadow: 0 0 0 3px rgba(0, 118, 140, 0.14);
+    }
+
+    input:invalid:not(:placeholder-shown) {
+      border-color: var(--obs-crimson);
+    }
+
+    .options-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 400;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .options-list input { width: auto; margin-top: 4px; }
+
+    .char-counter {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    table.form-table th, table.form-table td {
+      border: 1px solid var(--border-soft);
+      padding: 8px;
+      text-align: left;
+    }
+
+    table.form-table th {
+      background: var(--surface);
+      color: var(--fvpk-teal-dark);
+    }
+
+    .team-member-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--obs-crimson);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--obs-crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--fvpk-teal);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background-color: var(--fvpk-teal-dark); }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    #pantalla-final {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: #f0fdfa;
+      border: 2px solid var(--fvpk-teal);
+      border-radius: 12px;
+      margin-top: 24px;
+    }
+
+    /* ===== PIE DE PÁGINA FVPK ===== */
+    .fvpk-footer {
+      background: var(--bg-dark);
+      color: #d6d9dc;
+      padding: 36px 20px 20px;
+      margin-top: 40px;
+      border-top: 4px solid var(--fvpk-orange);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-contact p { margin-bottom: 4px; font-size: 0.92rem; }
+    .footer-contact strong { color: #ffffff; }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-row a { display: inline-flex; transition: transform 0.2s; }
+    .social-row a:hover { transform: scale(1.1); }
+
+    .footer-copy {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid #333;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9aa0a6;
+    }
+
+    @media (max-width: 560px) {
+      .form-card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA OFICIAL FVPK -->
+  <header class="fvpk-header">
+    <div class="fvpk-header-inner">
+      <a class="fvpk-logo-link" href="index.html" title="Fundación Vicente Pazos Kanki">
+        <img src="images/template/logo.png" alt="Fundación Vicente Pazos Kanki"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+        <div id="logoFallback" class="fvpk-logo-fallback">
+          <span class="l1">FUNDACIÓN</span>
+          <span class="l2">VICENTE</span>
+          <span class="l3">PAZOS</span>
+          <span class="l4">KANKI</span>
+        </div>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <ul class="fvpk-nav">
+          <li><a href="index.html">Quienes Somos</a></li>
+          <li><a href="documentos-y-libros.html">Documentos y Libros</a></li>
+          <li><a href="videos.html">Videos</a></li>
+          <li><a href="articulos.html">Artículos</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+          <li><a href="observatorio.html" class="active">Observatorio Anticorrupción</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-intro">
+      <a class="back-link" href="observatorio.html">← Volver al Observatorio Anticorrupción</a>
+      <h1>Formulario de Postulación</h1>
+      <p>Fondo Concursable de Periodismo de Investigación sobre Corrupción y Poder Público · Primera edición 2027</p>
+    </div>
+
+    <div class="form-card">
+      <form id="postulacionForm">
+
+        <!-- SECCIÓN 1 -->
+        <div class="form-step-header">SECCIÓN 1. DATOS DEL POSTULANTE</div>
+
+        <div class="form-group">
+          <label>1. Modalidad de postulación <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="radio" name="p1_modalidad" value="individual" required onchange="toggleEquipo()" /> Investigación individual o local (máximo Bs 30.000).</label>
+            <label><input type="radio" name="p1_modalidad" value="colaborativa" required onchange="toggleEquipo()" /> Investigación colaborativa o transregional (máximo Bs 50.000).</label>
+          </div>
+          <div class="help-text">La modalidad individual contempla un financiamiento máximo de Bs 30.000. La modalidad colaborativa o transregional contempla un financiamiento máximo de Bs 50.000.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p2">2. Nombre completo <span class="req">*</span></label>
+          <input type="text" id="p2" name="p2_nombre" placeholder="Ej. Juan Pérez Mamani" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p3">3. Número de documento de identidad <span class="req">*</span></label>
+          <input type="text" id="p3" name="p3_ci" placeholder="Ej. 1234567 LP" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p4">4. Nacionalidad <span class="req">*</span></label>
+          <input type="text" id="p4" name="p4_nacionalidad" placeholder="Ej. Boliviana" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p5">5. Ciudad y departamento de residencia <span class="req">*</span></label>
+          <input type="text" id="p5" name="p5_residencia" placeholder="Ej. La Paz, La Paz" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p6">6. Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="p6" name="p6_email"
+                 placeholder="nombre@dominio.com"
+                 pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                 title="Ingresa un correo electrónico válido (ejemplo: nombre@dominio.com)"
+                 required />
+        </div>
+
+        <div class="form-group">
+          <label for="p7">7. Número de teléfono / WhatsApp (8 dígitos) <span class="req">*</span></label>
+          <input type="tel" id="p7" name="p7_telefono"
+                 class="only-digits"
+                 inputmode="numeric"
+                 minlength="8" maxlength="8"
+                 pattern="^[0-9]{8}$"
+                 placeholder="Ej. 71234567"
+                 title="Debe contener exactamente 8 dígitos numéricos (sin espacios ni letras)"
+                 required />
+          <div class="help-text">Solo números, exactamente 8 dígitos (sin código de país +591 ni espacios).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p8">8. ¿Cómo describirías tu situación profesional actual? <span class="req">*</span></label>
+          <select id="p8" name="p8_situacion" required>
+            <option value="">Selecciona una opción...</option>
+            <option>Periodista independiente</option>
+            <option>Periodista de un medio de comunicación</option>
+            <option>Colaborador/a de varios medios</option>
+            <option>Editor/a o responsable de un proyecto periodístico</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="p9">9. Medio, plataforma o proyecto periodístico con el que trabajas</label>
+          <input type="text" id="p9" name="p9_medio" placeholder="Opcional" />
+        </div>
+
+        <div class="form-group">
+          <label for="p10">10. Cuéntanos brevemente sobre tu trayectoria periodística <span class="req">*</span></label>
+          <textarea id="p10" name="p10_trayectoria" rows="4" maxlength="1000" required oninput="updateCount(this,'c10')"></textarea>
+          <div class="char-counter"><span id="c10">0</span> / 1000 caracteres</div>
+          <div class="help-text">Indica cuántos años llevas ejerciendo el periodismo, los temas que has cubierto y tu experiencia en investigaciones o reportajes de profundidad.</div>
+        </div>
+
+        <!-- SECCIÓN 2 (CONDICIONAL) -->
+        <div id="seccion-equipo" style="display:none;">
+          <div class="form-step-header">SECCIÓN 2. INFORMACIÓN DEL EQUIPO</div>
+
+          <div class="form-group">
+            <label for="p11">11. Nombre del equipo o alianza periodística <span class="req">*</span></label>
+            <input type="text" id="p11" name="p11_nombre_equipo" />
+          </div>
+
+          <div class="form-group">
+            <label for="p12">12. ¿Cuántas personas integran el equipo? <span class="req">*</span></label>
+            <input type="number" id="p12" name="p12_num_integrantes" class="only-digits" inputmode="numeric" min="2" max="20" step="1" value="2" />
+          </div>
+
+          <div class="form-group">
+            <label>13. Datos de los integrantes</label>
+            <div id="integrantes-container"></div>
+            <button type="button" class="btn-secondary" onclick="agregarIntegrante()">+ Agregar integrante</button>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <div class="form-step-header">SECCIÓN 3. TU PROPUESTA DE INVESTIGACIÓN</div>
+
+        <div class="form-group">
+          <label for="p15">15. Título provisional de la investigación <span class="req">*</span></label>
+          <input type="text" id="p15" name="p15_titulo" required />
+        </div>
+
+        <div class="form-group">
+          <label for="p16">16. ¿Cuál es el tema principal de tu investigación? <span class="req">*</span></label>
+          <select id="p16" name="p16_tema" required>
+            <option value="">Selecciona una opción...</option>
+            <option>Corrupción y fiscalización del Estado</option>
+            <option>Tráfico de influencias y captura institucional</option>
+            <option>Economías ilícitas y Estado de derecho</option>
+            <option>Rendición de cuentas y políticas públicas</option>
+            <option>Otro tema relacionado con corrupción y poder público</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="p17">17. Describe brevemente qué quieres investigar <span class="req">*</span></label>
+          <textarea id="p17" name="p17_descripcion" rows="4" maxlength="1500" required oninput="updateCount(this,'c17')"></textarea>
+          <div class="char-counter"><span id="c17">0</span> / 1500 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p18">18. ¿Cuál es la pregunta central que quieres responder? <span class="req">*</span></label>
+          <textarea id="p18" name="p18_pregunta" rows="2" maxlength="500" required oninput="updateCount(this,'c18')"></textarea>
+          <div class="char-counter"><span id="c18">0</span> / 500 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p19">19. ¿Qué hipótesis o líneas de indagación tienes? <span class="req">*</span></label>
+          <textarea id="p19" name="p19_hipotesis" rows="3" maxlength="1000" required oninput="updateCount(this,'c19')"></textarea>
+          <div class="char-counter"><span id="c19">0</span> / 1000 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p20">20. ¿Por qué esta investigación es importante para la ciudadanía? <span class="req">*</span></label>
+          <textarea id="p20" name="p20_importancia" rows="3" maxlength="1000" required oninput="updateCount(this,'c20')"></textarea>
+          <div class="char-counter"><span id="c20">0</span> / 1000 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p21">21. ¿Qué información nueva podría aportar tu investigación? <span class="req">*</span></label>
+          <textarea id="p21" name="p21_aporte" rows="3" maxlength="1000" required oninput="updateCount(this,'c21')"></textarea>
+          <div class="char-counter"><span id="c21">0</span> / 1000 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label>22. ¿Cuál será el alcance territorial de la investigación? <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="checkbox" name="p22_alcance" value="Nacional" /> Nacional</label>
+            <label><input type="checkbox" name="p22_alcance" value="Departamental" /> Departamental</label>
+            <label><input type="checkbox" name="p22_alcance" value="Municipal o local" /> Municipal o local</label>
+            <label><input type="checkbox" name="p22_alcance" value="Interdepartamental o regional" /> Interdepartamental o regional</label>
+            <label><input type="checkbox" name="p22_alcance" value="Transfronterizo" /> Transfronterizo</label>
+          </div>
+          <input type="text" name="p22_territorios" placeholder="Si corresponde, indica los departamentos, municipios o territorios involucrados" style="margin-top:8px;" />
+        </div>
+
+        <!-- SECCIÓN 4 -->
+        <div class="form-step-header">SECCIÓN 4. METODOLOGÍA, FUENTES Y PLAN DE TRABAJO</div>
+
+        <div class="form-group">
+          <label>23. ¿Qué fuentes utilizarás? <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="checkbox" name="p23_fuentes" value="Documentos oficiales y registros públicos" /> Documentos oficiales y registros públicos</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Contratos, licitaciones y expedientes administrativos" /> Contratos, licitaciones y expedientes administrativos</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Bases de datos y estadísticas" /> Bases de datos y estadísticas</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Entrevistas a autoridades o funcionarios" /> Entrevistas a autoridades o funcionarios</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Entrevistas a especialistas" /> Entrevistas a especialistas</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Testimonios de personas afectadas" /> Testimonios de personas afectadas</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Fuentes judiciales o fiscales" /> Fuentes judiciales o fiscales</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Informes de auditoría o fiscalización" /> Informes de auditoría o fiscalización</label>
+            <label><input type="checkbox" name="p23_fuentes" value="Otras fuentes" /> Otras fuentes</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p24">24. Describe cómo obtendrás y verificarás la información <span class="req">*</span></label>
+          <textarea id="p24" name="p24_verificacion" rows="4" maxlength="1500" required oninput="updateCount(this,'c24')"></textarea>
+          <div class="char-counter"><span id="c24">0</span> / 1500 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p25">25. ¿Qué dificultades u obstáculos prevés? <span class="req">*</span></label>
+          <textarea id="p25" name="p25_obstaculos" rows="3" maxlength="800" required oninput="updateCount(this,'c25')"></textarea>
+          <div class="char-counter"><span id="c25">0</span> / 800 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label>26. ¿Qué riesgos puede implicar esta investigación? <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="checkbox" name="p26_riesgos" value="Riesgos físicos" /> Riesgos físicos</label>
+            <label><input type="checkbox" name="p26_riesgos" value="Riesgos digitales" /> Riesgos digitales</label>
+            <label><input type="checkbox" name="p26_riesgos" value="Riesgos legales" /> Riesgos legales</label>
+            <label><input type="checkbox" name="p26_riesgos" value="Riesgos relacionados con la protección de fuentes" /> Riesgos relacionados con la protección de fuentes</label>
+            <label><input type="checkbox" name="p26_riesgos" value="Presiones o amenazas" /> Presiones o amenazas</label>
+            <label><input type="checkbox" name="p26_riesgos" value="No identifico riesgos específicos por el momento" /> No identifico riesgos específicos por el momento</label>
+            <label><input type="checkbox" name="p26_riesgos" value="Otros" /> Otros</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p27">27. ¿Qué medidas de prevención o protección consideras necesarias? <span class="req">*</span></label>
+          <textarea id="p27" name="p27_proteccion" rows="3" maxlength="800" required oninput="updateCount(this,'c27')"></textarea>
+          <div class="char-counter"><span id="c27">0</span> / 800 caracteres</div>
+          <div class="help-text">No incluyas nombres ni datos que permitan identificar a fuentes confidenciales.</div>
+        </div>
+
+        <div class="form-group">
+          <label>28. ¿Qué producto periodístico esperas desarrollar? <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="checkbox" name="p28_producto" value="Reportaje de investigación" /> Reportaje de investigación</label>
+            <label><input type="checkbox" name="p28_producto" value="Serie de reportajes" /> Serie de reportajes</label>
+            <label><input type="checkbox" name="p28_producto" value="Investigación multimedia" /> Investigación multimedia</label>
+            <label><input type="checkbox" name="p28_producto" value="Investigación audiovisual" /> Investigación audiovisual</label>
+            <label><input type="checkbox" name="p28_producto" value="Investigación basada en datos" /> Investigación basada en datos</label>
+            <label><input type="checkbox" name="p28_producto" value="Otro formato" /> Otro formato</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>29. Cronograma preliminar</label>
+          <div class="table-wrap">
+            <table class="form-table">
+              <thead>
+                <tr><th>Actividad</th><th>Tiempo / Fechas estimadas</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Revisión documental y preparación</td><td><input type="text" name="crono_1" /></td></tr>
+                <tr><td>Reporterías y entrevistas</td><td><input type="text" name="crono_2" /></td></tr>
+                <tr><td>Obtención y análisis de información</td><td><input type="text" name="crono_3" /></td></tr>
+                <tr><td>Verificación y contraste</td><td><input type="text" name="crono_4" /></td></tr>
+                <tr><td>Revisión editorial y derecho a réplica</td><td><input type="text" name="crono_5" /></td></tr>
+                <tr><td>Producción y publicación</td><td><input type="text" name="crono_6" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="help-text">Periodo estimado de tres a cuatro meses desde la firma del compromiso de ejecución.</div>
+        </div>
+
+        <!-- SECCIÓN 5 -->
+        <div class="form-step-header">SECCIÓN 5. PRESUPUESTO Y PUBLICACIÓN</div>
+
+        <div class="form-group">
+          <label>30. Presupuesto desglosado (solo números enteros en Bs)</label>
+          <div class="table-wrap">
+            <table class="form-table">
+              <thead>
+                <tr><th>Concepto</th><th style="width:160px;">Monto solicitado (Bs)</th><th>Justificación</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Honorarios</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_1" /></td></tr>
+                <tr><td>Transporte y desplazamientos</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_2" /></td></tr>
+                <tr><td>Viajes y alojamiento</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_3" /></td></tr>
+                <tr><td>Obtención y procesamiento de información</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_4" /></td></tr>
+                <tr><td>Bases de datos y documentación</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_5" /></td></tr>
+                <tr><td>Servicios especializados</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_6" /></td></tr>
+                <tr><td>Producción multimedia</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_7" /></td></tr>
+                <tr><td>Seguridad y protección</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_8" /></td></tr>
+                <tr><td>Otros gastos justificados</td><td><input type="number" class="budget-input only-digits" inputmode="numeric" min="0" step="1" value="0" oninput="calcTotal()" /></td><td><input type="text" name="just_9" /></td></tr>
+                <tr style="font-weight:700; background:var(--surface);">
+                  <td>TOTAL</td>
+                  <td>Bs <span id="budget-total">0</span></td>
+                  <td id="budget-warning" class="help-text"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="help-text">No se financiará la compra de equipos, gastos personales ajenos al proyecto, deudas ni actividades de propaganda política.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p31">31. ¿Tienes identificado un medio o plataforma para publicar la investigación? <span class="req">*</span></label>
+          <select id="p31" name="p31_publicacion" required>
+            <option value="">Selecciona una opción...</option>
+            <option>Sí, tengo un compromiso de publicación.</option>
+            <option>Tengo una carta de interés de un medio o plataforma.</option>
+            <option>Tengo conversaciones avanzadas con un medio o plataforma.</option>
+            <option>Todavía no tengo un medio identificado.</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="p32">32. Si ya tienes un medio o plataforma identificado, indica cuál</label>
+          <input type="text" id="p32" name="p32_medio_pub" />
+        </div>
+
+        <div class="form-group">
+          <label for="p33">33. Describe brevemente tu estrategia de publicación y difusión <span class="req">*</span></label>
+          <textarea id="p33" name="p33_estrategia" rows="3" maxlength="800" required oninput="updateCount(this,'c33')"></textarea>
+          <div class="char-counter"><span id="c33">0</span> / 800 caracteres</div>
+        </div>
+
+        <div class="form-group">
+          <label for="p34">34. Adjunta una carta de interés o compromiso de publicación (opcional)</label>
+          <input type="file" id="p34" name="p34_carta" />
+        </div>
+
+        <!-- SECCIÓN 6 -->
+        <div class="form-step-header">SECCIÓN 6. EXPERIENCIA, DOCUMENTACIÓN Y DECLARACIONES</div>
+
+        <div class="form-group">
+          <label>35. Comparte hasta dos trabajos periodísticos que permitan conocer tu experiencia</label>
+          <div class="team-member-card" id="trabajo-card-1">
+            <strong>Trabajo 1</strong>
+            <input type="text" name="trab1_titulo" placeholder="Título del trabajo" style="margin:6px 0;" />
+            <input type="text" name="trab1_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
+            <input type="date" name="trab1_fecha" class="past-date" style="margin:6px 0;" />
+            <input type="url" name="trab1_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
+          </div>
+          <div class="team-member-card" id="trabajo-card-2">
+            <strong>Trabajo 2</strong>
+            <input type="text" name="trab2_titulo" placeholder="Título del trabajo" style="margin:6px 0;" />
+            <input type="text" name="trab2_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
+            <input type="date" name="trab2_fecha" class="past-date" style="margin:6px 0;" />
+            <input type="url" name="trab2_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p36">36. Adjunta tu hoja de vida o currículum (opcional)</label>
+          <input type="file" id="p36" name="p36_cv" multiple />
+        </div>
+
+        <div class="form-group options-list">
+          <label>37. Declaración de originalidad <span class="req">*</span></label>
+          <label><input type="checkbox" required /> Declaro que la propuesta presentada es original, que la información proporcionada es verdadera y que el proyecto no recibe financiamiento duplicado para el mismo producto periodístico.</label>
+        </div>
+
+        <div class="form-group">
+          <label>38. Declaración de conflictos de interés <span class="req">*</span></label>
+          <div class="options-list">
+            <label><input type="radio" name="p38_conflicto" value="no" required onchange="document.getElementById('conflicto-detalle').style.display='none';" /> Declaro que no identifico conflictos de interés que comprometan la independencia de la investigación.</label>
+            <label><input type="radio" name="p38_conflicto" value="si" required onchange="document.getElementById('conflicto-detalle').style.display='block';" /> Declaro que existen relaciones o circunstancias que podrían generar un conflicto de interés y las detallo a continuación.</label>
+          </div>
+          <textarea id="conflicto-detalle" rows="3" placeholder="Explica la situación..." style="display:none; margin-top:8px;"></textarea>
+        </div>
+
+        <div class="form-group options-list">
+          <label>39. Compromiso con los principios del Fondo <span class="req">*</span></label>
+          <label><input type="checkbox" required /> La investigación se desarrollará con independencia editorial y responsabilidad periodística.</label>
+          <label><input type="checkbox" required /> Me comprometo a verificar y contrastar la información, respetar el derecho a réplica y proteger las fuentes confidenciales.</label>
+          <label><input type="checkbox" required /> Acepto el acompañamiento editorial y técnico del Fondo, entendiendo que este no implica control de contenidos ni de conclusiones.</label>
+          <label><input type="checkbox" required /> Me comprometo a cumplir el cronograma, los productos y las condiciones de ejecución que se acuerden en caso de ser seleccionado/a.</label>
+          <label><input type="checkbox" required /> Acepto las condiciones de seguimiento y rendición de cuentas del Fondo.</label>
+          <label><input type="checkbox" required /> He leído y acepto las Bases de Convocatoria.</label>
+        </div>
+
+        <div class="form-group options-list">
+          <label>40. Autorización para el tratamiento de datos <span class="req">*</span></label>
+          <label><input type="checkbox" required /> Autorizo al Observatorio Anticorrupción y a la Fundación Vicente Pazos Kanki a utilizar los datos proporcionados exclusivamente para la administración de esta convocatoria, el proceso de evaluación y las comunicaciones relacionadas con el Fondo.</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>          
+          <button type="submit" class="btn-primary">Enviar postulación</button>
+        </div>
+      </form>
+
+      <div id="pantalla-final">
+        <h3 style="color:var(--fvpk-teal); font-size:1.7rem; margin-bottom:10px;">¡Gracias por presentar tu investigación!</h3>
+        <p>Tu postulación ha sido recibida.</p>
+        <p>Un Comité Seleccionador independiente evaluará las propuestas de acuerdo con los criterios y ponderaciones establecidos en las Bases de Convocatoria.</p>
+        <p id="codigo-registro-wrap" style="margin-top:10px; font-size:1.05rem; color:var(--fvpk-teal-dark);"></p>
+        <p style="margin-top:12px;">Consultas: <strong>info@fundacionvicentepazoskanki.org.bo</strong></p>
+        <p style="margin-top:12px; font-style:italic; color:var(--obs-crimson);"><strong>Investigar es una forma de exigir respuestas.</strong></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA OFICIAL FVPK -->
+  <footer class="fvpk-footer">
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <p><strong>Teléfono:</strong> 2979884</p>
+        <p><strong>Correo electrónico:</strong> info@fundacionvicentepazoskanki.org.bo</p>
+        <p><strong>Horario de atención:</strong> Lunes a viernes: 9:00 - 18:30</p>
+        <p>Av. Ballivián, entre calles 17 y 18 de Calacoto, Edificio Green Tower, piso 19. La Paz, Bolivia</p>
+      </div>
+
+      <div class="social-row">
+        <span>Síguenos en:</span>
+        <a href="https://www.facebook.com/FVPK.BO" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#EE8B26"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/channel/UCnvzlSBtkD5TfmV5evT2cgA" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#EE8B26"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 - Fundación Vicente Pazos Kanki</div>
+  </footer>
+
+  <script>
+    // REEMPLAZA ESTA LÍNEA CON TU URL /exec DE GOOGLE APPS SCRIPT
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzji_QC5PxzMTGXQ9OvCZ1febl8qENNVW7hCZu5XL_sjmZwdOKqU9w7AiBPD-Ooizrsw/exec';
+
+    // Evitar fechas futuras en campos de trabajos publicados
+    const hoyISO = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('.past-date').forEach(inp => inp.setAttribute('max', hoyISO));
+
+    // Bloquear letras y símbolos en todos los campos solo numéricos (incluidos los dinámicos)
+    document.addEventListener('keydown', function (e) {
+      if (!e.target.classList.contains('only-digits')) return;
+      const teclasPermitidas = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End'];
+      if (teclasPermitidas.includes(e.key) || e.ctrlKey || e.metaKey) return;
+      if (!/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      if (!e.target.classList.contains('only-digits')) return;
+      const limpio = e.target.value.replace(/[^0-9]/g, '');
+      if (e.target.value !== limpio) {
+        e.target.value = limpio;
+      }
+    });
+
+    function toggleEquipo() {
+      const mod = document.querySelector('input[name="p1_modalidad"]:checked')?.value;
+      const seccion = document.getElementById('seccion-equipo');
+      const req11 = document.getElementById('p11');
+      const req12 = document.getElementById('p12');
+      if (mod === 'colaborativa') {
+        seccion.style.display = 'block';
+        req11.required = true;
+        req12.required = true;
+        if (!document.getElementById('integrantes-container').children.length) {
+          agregarIntegrante();
+        }
+      } else {
+        seccion.style.display = 'none';
+        req11.required = false;
+        req12.required = false;
+      }
+      calcTotal();
+    }
+
+    function agregarIntegrante() {
+      const container = document.getElementById('integrantes-container');
+      const idx = container.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'team-member-card';
+      div.innerHTML = `
+        <strong>Integrante ${idx}</strong>
+        <input type="text" name="int_nombre_${idx}" placeholder="Nombre completo" style="margin:6px 0;" />
+        <input type="text" name="int_nac_${idx}" placeholder="Nacionalidad" style="margin:6px 0;" />
+        <input type="text" name="int_res_${idx}" placeholder="Ciudad y departamento de residencia" style="margin:6px 0;" />
+        <input type="email" name="int_email_${idx}" placeholder="Correo electrónico (nombre@dominio.com)" pattern="^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$" style="margin:6px 0;" />
+        <input type="tel" name="int_tel_${idx}" class="only-digits" inputmode="numeric" minlength="8" maxlength="8" pattern="^[0-9]{8}$" placeholder="Teléfono / WhatsApp (8 dígitos)" title="Debe contener exactamente 8 dígitos numéricos" style="margin:6px 0;" />
+        <input type="text" name="int_medio_${idx}" placeholder="Medio o proyecto periodístico (opcional)" style="margin:6px 0;" />
+        <textarea name="int_rol_${idx}" rows="2" placeholder="Breve descripción de su experiencia y función dentro de la investigación"></textarea>
+      `;
+      container.appendChild(div);
+    }
+
+    function updateCount(el, counterId) {
+      document.getElementById(counterId).textContent = el.value.length;
+    }
+
+    function calcTotal() {
+      let sum = 0;
+      document.querySelectorAll('.budget-input').forEach(inp => {
+        sum += Number(inp.value) || 0;
+      });
+      document.getElementById('budget-total').textContent = sum.toLocaleString('es-BO');
+      const mod = document.querySelector('input[name="p1_modalidad"]:checked')?.value;
+      const max = mod === 'colaborativa' ? 50000 : 30000;
+      const warn = document.getElementById('budget-warning');
+      if (sum > max) {
+        warn.textContent = `Supera el máximo de Bs ${max.toLocaleString('es-BO')}`;
+        warn.style.color = '#9A1B1E';
+      } else {
+        warn.textContent = `Dentro del límite de Bs ${max.toLocaleString('es-BO')}`;
+        warn.style.color = '#00768C';
+      }
+      return { sum, max };
+    }
+
+    function descargarJSON() {
+      const form = document.getElementById('postulacionForm');
+      const data = Object.fromEntries(new FormData(form).entries());
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'postulacion-observatorio-2027.json';
+      a.click();
+    }
+
+    function archivoABase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({
+          name: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64: reader.result.split(',')[1]
+        });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('postulacionForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      // Validación extra de presupuesto máximo antes de enviar
+      const { sum, max } = calcTotal();
+      if (sum > max) {
+        alert(`El presupuesto total (Bs ${sum.toLocaleString('es-BO')}) supera el máximo permitido de Bs ${max.toLocaleString('es-BO')} para la modalidad seleccionada.`);
+        return;
+      }
+
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Enviando postulación...';
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PEGA_AQUI')) {
+        alert('Falta configurar la URL de Google Apps Script (APPS_SCRIPT_URL) en el código.');
+        btn.disabled = false;
+        btn.textContent = 'Enviar postulación';
+        return;
+      }
+
+      const getChecked = (name) =>
+        Array.from(this.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value).join(', ');
+
+      try {
+        const cartaFile = document.getElementById('p34').files[0];
+        const carta = cartaFile ? await archivoABase64(cartaFile) : null;
+        const cvFiles = Array.from(document.getElementById('p36').files);
+        const cvs = await Promise.all(cvFiles.map(archivoABase64));
+
+        const integrantes = Array.from(document.querySelectorAll('#integrantes-container .team-member-card')).map(card => ({
+          nombre: card.querySelector('[name^="int_nombre_"]')?.value || '',
+          nacionalidad: card.querySelector('[name^="int_nac_"]')?.value || '',
+          residencia: card.querySelector('[name^="int_res_"]')?.value || '',
+          email: card.querySelector('[name^="int_email_"]')?.value || '',
+          telefono: card.querySelector('[name^="int_tel_"]')?.value || '',
+          medio: card.querySelector('[name^="int_medio_"]')?.value || '',
+          rol: card.querySelector('[name^="int_rol_"]')?.value || ''
+        }));
+
+        const presupuesto = [];
+        this.querySelectorAll('.budget-input').forEach(inp => {
+          const tr = inp.closest('tr');
+          presupuesto.push({
+            concepto: tr.cells[0].textContent.trim(),
+            monto: Number(inp.value) || 0,
+            justificacion: tr.cells[2].querySelector('input')?.value || ''
+          });
+        });
+
+        const trabajos = [
+          {
+            titulo: this.trab1_titulo.value,
+            medio: this.trab1_medio.value,
+            fecha: this.trab1_fecha.value,
+            url: this.trab1_url.value
+          },
+          {
+            titulo: this.trab2_titulo.value,
+            medio: this.trab2_medio.value,
+            fecha: this.trab2_fecha.value,
+            url: this.trab2_url.value
+          }
+        ].filter(t => t.titulo || t.url);
+
+        const payload = {
+          modalidad: this.querySelector('input[name="p1_modalidad"]:checked')?.value || '',
+          nombre: this.p2_nombre.value,
+          ci: this.p3_ci.value,
+          nacionalidad: this.p4_nacionalidad.value,
+          residencia: this.p5_residencia.value,
+          email: this.p6_email.value,
+          telefono: this.p7_telefono.value,
+          situacion: this.p8_situacion.value,
+          medio: this.p9_medio.value,
+          trayectoria: this.p10_trayectoria.value,
+          equipoNombre: this.p11_nombre_equipo.value,
+          equipoCantidad: this.p12_num_integrantes.value,
+          titulo: this.p15_titulo.value,
+          tema: this.p16_tema.value,
+          descripcion: this.p17_descripcion.value,
+          pregunta: this.p18_pregunta.value,
+          hipotesis: this.p19_hipotesis.value,
+          importancia: this.p20_importancia.value,
+          aporte: this.p21_aporte.value,
+          alcance: getChecked('p22_alcance'),
+          territorios: this.p22_territorios.value,
+          fuentes: getChecked('p23_fuentes'),
+          verificacion: this.p24_verificacion.value,
+          obstaculos: this.p25_obstaculos.value,
+          riesgos: getChecked('p26_riesgos'),
+          proteccion: this.p27_proteccion.value,
+          productos: getChecked('p28_producto'),
+          cronograma: {
+            revision: this.crono_1.value,
+            reporteria: this.crono_2.value,
+            obtencion: this.crono_3.value,
+            verificacion: this.crono_4.value,
+            edicion: this.crono_5.value,
+            publicacion: this.crono_6.value
+          },
+          presupuestoTotal: document.getElementById('budget-total').textContent,
+          presupuesto,
+          integrantes,
+          pubEstado: this.p31_publicacion.value,
+          pubMedio: this.p32_medio_pub.value,
+          pubEstrategia: this.p33_estrategia.value,
+          carta,
+          trabajos,
+          cvs,
+          conflicto: this.querySelector('input[name="p38_conflicto"]:checked')?.value || '',
+          conflictoDetalle: document.getElementById('conflicto-detalle').value
+        };
+
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const out = await res.json();
+        if (out.status === 'ok') {
+          this.style.display = 'none';
+          const fin = document.getElementById('pantalla-final');
+          document.getElementById('codigo-registro-wrap').innerHTML =
+            `Código de registro: <strong>${out.id}</strong>`;
+          fin.style.display = 'block';
+          fin.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          throw new Error(out.message || 'Error en el servidor');
+        }
+      } catch (err) {
+        alert('Ocurrió un error al enviar tu postulación. Verifica tu conexión e intenta nuevamente.');
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = 'Enviar postulación';
+      }
+    });
+  </script>
+</body>
+</html>
