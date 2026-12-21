@@ -1029,8 +1029,8 @@
           throw new Error(out.message || 'Error en el servidor');
         }
       } catch (err) {
-        alert('Ocurrió un error al enviar tu postulación. Verifica tu conexión e intenta nuevamente.');
-        console.error(err);
+  	alert('Error al enviar: ' + (err.message || err));
+  	console.error(err);
         btn.disabled = false;
         btn.textContent = 'Enviar postulación';
       }
