@@ -690,18 +690,12 @@
           <div class="char-counter"><span id="c33">0</span> / 800 caracteres</div>
         </div>
 
-        <div class="form-group">
-          <label for="p34">34. Adjunta una carta de interés o compromiso de publicación, si la tienes (opcional)</label>
-          <input type="file" id="p34" name="p34_carta" />
-          <div class="help-text">Se valorará contar con el respaldo de un medio o plataforma periodística. La estrategia definitiva de publicación deberá acreditarse antes de la adjudicación, de acuerdo con las bases del Concurso.</div>
-        </div>
-
         <!-- SECCIÓN 6 -->
-        <div class="form-step-header">SECCIÓN 6. EXPERIENCIA, DOCUMENTACIÓN Y DECLARACIONES</div>
+        <div class="form-step-header">SECCIÓN 6. EXPERIENCIA Y DECLARACIONES</div>
 
         <div class="form-group">
-          <label>35. Comparte hasta dos trabajos periodísticos que permitan conocer tu experiencia</label>
-          <div class="help-text" style="margin-bottom:8px;">Puedes colocar un enlace web, adjuntar el archivo en PDF (máximo 10 MB) o ambos.</div>
+          <label>34. Comparte hasta dos trabajos periodísticos que permitan conocer tu experiencia</label>
+          <div class="help-text" style="margin-bottom:8px;">Coloca el enlace web de cada trabajo publicado (opcional).</div>
 
           <div class="team-member-card" id="trabajo-card-1">
             <strong>Trabajo 1</strong>
@@ -709,8 +703,6 @@
             <input type="text" name="trab1_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
             <input type="date" name="trab1_fecha" class="past-date" style="margin:6px 0;" />
             <input type="url" name="trab1_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
-            <label for="trab1_pdf" style="font-weight:400; font-size:0.88rem; margin-top:6px;">O adjunta el archivo PDF (opcional, máx. 10 MB):</label>
-            <input type="file" id="trab1_pdf" name="trab1_pdf" accept=".pdf,application/pdf" style="margin:4px 0;" />
           </div>
 
           <div class="team-member-card" id="trabajo-card-2">
@@ -719,24 +711,16 @@
             <input type="text" name="trab2_medio" placeholder="Medio o plataforma donde fue publicado" style="margin:6px 0;" />
             <input type="date" name="trab2_fecha" class="past-date" style="margin:6px 0;" />
             <input type="url" name="trab2_url" placeholder="Enlace web (https://...)" style="margin:6px 0;" />
-            <label for="trab2_pdf" style="font-weight:400; font-size:0.88rem; margin-top:6px;">O adjunta el archivo PDF (opcional, máx. 10 MB):</label>
-            <input type="file" id="trab2_pdf" name="trab2_pdf" accept=".pdf,application/pdf" style="margin:4px 0;" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="p36">36. Adjunta tu hoja de vida o currículum (opcional)</label>
-          <input type="file" id="p36" name="p36_cv" multiple />
-          <div class="help-text">En postulaciones colaborativas, se podrá adjuntar una hoja de vida por integrante o un documento conjunto.</div>
-        </div>
-
         <div class="form-group options-list">
-          <label>37. Declaración de originalidad <span class="req">*</span></label>
+          <label>35. Declaración de originalidad <span class="req">*</span></label>
           <label><input type="checkbox" required /> Declaro que la propuesta presentada es original, que la información proporcionada es verdadera y que el proyecto no recibe financiamiento duplicado para el mismo producto periodístico.</label>
         </div>
 
         <div class="form-group">
-          <label>38. Declaración de conflictos de interés <span class="req">*</span></label>
+          <label>36. Declaración de conflictos de interés <span class="req">*</span></label>
           <div class="options-list">
             <label><input type="radio" name="p38_conflicto" value="no" required onchange="document.getElementById('conflicto-detalle').style.display='none';" /> Declaro que no identifico conflictos de interés que comprometan la independencia de la investigación.</label>
             <label><input type="radio" name="p38_conflicto" value="si" required onchange="document.getElementById('conflicto-detalle').style.display='block';" /> Declaro que existen relaciones o circunstancias que podrían generar un conflicto de interés y las detallo a continuación.</label>
@@ -745,7 +729,7 @@
         </div>
 
         <div class="form-group options-list">
-          <label>39. Compromiso con los principios del Concurso <span class="req">*</span></label>
+          <label>37. Compromiso con los principios del Concurso <span class="req">*</span></label>
           <label><input type="checkbox" required /> La investigación se desarrollará con independencia editorial y responsabilidad periodística.</label>
           <label><input type="checkbox" required /> Me comprometo a verificar y contrastar la información, respetar el derecho a réplica y proteger las fuentes confidenciales.</label>
           <label><input type="checkbox" required /> Acepto el acompañamiento editorial y técnico de la organización del concurso, entendiendo que este no implica control de contenidos ni de conclusiones.</label>
@@ -755,7 +739,7 @@
         </div>
 
         <div class="form-group options-list">
-          <label>40. Autorización para el tratamiento de datos <span class="req">*</span></label>
+          <label>38. Autorización para el tratamiento de datos <span class="req">*</span></label>
           <label><input type="checkbox" required /> Autorizo al Observatorio Anticorrupción y a la Fundación Vicente Pazos Kanki a utilizar los datos proporcionados exclusivamente para la administración de esta convocatoria, el proceso de evaluación y las comunicaciones relacionadas con la organización del concurso, de acuerdo con las condiciones de privacidad que se informen.</label>
         </div>
 
@@ -879,32 +863,19 @@
       return { sum, max };
     }
 
-    function archivoABase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve({
-          name: file.name,
-          mimeType: file.type || 'application/octet-stream',
-          base64: reader.result.split(',')[1]
-        });
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     document.getElementById('postulacionForm').addEventListener('submit', async function (e) {
       e.preventDefault();
 
       const { sum, max } = calcTotal();
-	if (sum <= 0) {
-  		alert('Debes completar el presupuesto desglosado (Pregunta 30). El monto total debe ser mayor a Bs 0.');
-  		document.querySelector('.budget-input').focus();
-  		return;
-	}
-	if (sum > max) {
-  		alert(`El presupuesto total (Bs ${sum.toLocaleString('es-BO')}) supera el máximo permitido de Bs ${max.toLocaleString('es-BO')} para la modalidad seleccionada.`);
-  		return;
-	}
+      if (sum <= 0) {
+        alert('Debes completar el presupuesto desglosado (Pregunta 30). El monto total debe ser mayor a Bs 0.');
+        document.querySelector('.budget-input').focus();
+        return;
+      }
+      if (sum > max) {
+        alert(`El presupuesto total (Bs ${sum.toLocaleString('es-BO')}) supera el máximo permitido de Bs ${max.toLocaleString('es-BO')} para la modalidad seleccionada.`);
+        return;
+      }
 
       const btn = this.querySelector('button[type="submit"]');
       btn.disabled = true;
@@ -914,17 +885,6 @@
         Array.from(this.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value).join(', ');
 
       try {
-        const cartaFile = document.getElementById('p34').files[0];
-        const carta = cartaFile ? await archivoABase64(cartaFile) : null;
-
-        const cvFiles = Array.from(document.getElementById('p36').files);
-        const cvs = await Promise.all(cvFiles.map(archivoABase64));
-
-        const trab1File = document.getElementById('trab1_pdf').files[0];
-        const trab2File = document.getElementById('trab2_pdf').files[0];
-        const trab1Pdf = trab1File ? await archivoABase64(trab1File) : null;
-        const trab2Pdf = trab2File ? await archivoABase64(trab2File) : null;
-
         const integrantes = Array.from(document.querySelectorAll('#integrantes-container .team-member-card')).map(card => ({
           nombre: card.querySelector('[name^="int_nombre_"]')?.value || '',
           nacionalidad: card.querySelector('[name^="int_nac_"]')?.value || '',
@@ -950,17 +910,15 @@
             titulo: this.trab1_titulo.value,
             medio: this.trab1_medio.value,
             fecha: this.trab1_fecha.value,
-            url: this.trab1_url.value,
-            pdf: trab1Pdf
+            url: this.trab1_url.value
           },
           {
             titulo: this.trab2_titulo.value,
             medio: this.trab2_medio.value,
             fecha: this.trab2_fecha.value,
-            url: this.trab2_url.value,
-            pdf: trab2Pdf
+            url: this.trab2_url.value
           }
-        ].filter(t => t.titulo || t.url || t.pdf);
+        ].filter(t => t.titulo || t.url);
 
         const payload = {
           modalidad: this.querySelector('input[name="p1_modalidad"]:checked')?.value || '',
@@ -1004,9 +962,7 @@
           pubEstado: this.p31_publicacion.value,
           pubMedio: this.p32_medio_pub.value,
           pubEstrategia: this.p33_estrategia.value,
-          carta,
           trabajos,
-          cvs,
           conflicto: this.querySelector('input[name="p38_conflicto"]:checked')?.value || '',
           conflictoDetalle: document.getElementById('conflicto-detalle').value
         };
@@ -1029,8 +985,8 @@
           throw new Error(out.message || 'Error en el servidor');
         }
       } catch (err) {
-  	alert('Error al enviar: ' + (err.message || err));
-  	console.error(err);
+        alert('Error al enviar: ' + (err.message || err));
+        console.error(err);
         btn.disabled = false;
         btn.textContent = 'Enviar postulación';
       }
